@@ -25,7 +25,7 @@ final class MWD_Browser_Engine {
         $res = wp_safe_remote_post($base . '/v1/ping', [
             'timeout' => 12, 'redirection' => 0, 'reject_unsafe_urls' => true, 'body' => $body,
             'headers' => [
-                'Content-Type'=>'application/json','Accept'=>'application/json','User-Agent'=>'MeridianWebsiteDoctor/'.MWD_VERSION,
+                'Content-Type'=>'application/json','Accept'=>'application/json','User-Agent'=>'GalimanyWebsiteDoctor/'.MWD_VERSION,
                 'X-MWD-Timestamp'=>$timestamp,'X-MWD-Nonce'=>$nonce,'X-MWD-Signature'=>$signature,
             ],
         ]);
@@ -69,7 +69,7 @@ final class MWD_Browser_Engine {
                 'X-MWD-Timestamp' => $timestamp,
                 'X-MWD-Nonce' => $nonce,
                 'X-MWD-Signature' => $signature,
-                'User-Agent' => 'MeridianWebsiteDoctor/' . MWD_VERSION,
+                'User-Agent' => 'GalimanyWebsiteDoctor/' . MWD_VERSION,
             ],
             'body' => $body,
         ]);

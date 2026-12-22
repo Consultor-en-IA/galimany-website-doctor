@@ -1,5 +1,5 @@
-=== Meridian Website Doctor ===
-Contributors: Francesc
+=== Galimany Website Doctor ===
+Contributors: francescgaly
 Tags: performance, pagespeed, lighthouse, crux, chrome, waterfall, seo, accessibility, security, audit, catalan, spanish
 Requires at least: 6.4
 Requires PHP: 7.4
@@ -7,13 +7,14 @@ Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Auditoría externa premium bilingüe para captar oportunidades comerciales desde meridianset.com sin instalar nada en la web analizada.
+Auditoría externa bilingüe (castellano/catalán) de rendimiento, Core Web Vitals, SEO técnico, accesibilidad, seguridad y navegación agéntica sin instalar nada en la web analizada.
 
 == Uso ==
 1. Activa el plugin.
-2. En Website Doctor > Configuración define límites, APIs y, si procede, el motor Chrome.
-3. Usa [meridian_website_doctor_es] para la versión en castellano.
-4. Usa [meridian_website_doctor_ca] para la versión en catalán.
+2. En Website Doctor > Configuración define límites, APIs y, si procede, el motor Chrome externo.
+3. Usa [galimany_website_doctor_es] para la versión en castellano.
+4. Usa [galimany_website_doctor_ca] para la versión en catalán.
+5. Opcionalmente añade un formulario o CTA al final del informe con los atributos cta_shortcode y cta_title o mediante el filtro gwd_cta_html.
 5. El idioma del shortcode queda guardado en cada análisis y se conserva en el informe técnico del administrador.
 6. Los visitantes reciben un diagnóstico resumido; el detalle técnico completo queda en Website Doctor > Informes.
 
@@ -25,7 +26,7 @@ Auditoría externa premium bilingüe para captar oportunidades comerciales desde
 
 == Motores ==
 * Auditor nativo remoto: HTML, DOM, CSS, JS, imágenes, formularios, headers, robots.txt, sitemap, schema, accesibilidad y seguridad externa.
-* Meridian Browser Engine opcional: Chrome real móvil/escritorio, waterfall, recursos fallidos, terceros, consola, cobertura JS/CSS, tareas largas, LCP exacto, CLS y filmstrip.
+* Browser Engine externo opcional: Chrome real móvil/escritorio, waterfall, recursos fallidos, terceros, consola, cobertura JS/CSS, tareas largas, LCP exacto, CLS y filmstrip.
 * Google PageSpeed Insights API: Lighthouse móvil y escritorio.
 * Chrome UX Report API (CrUX): experiencia real p75 cuando Google dispone de datos suficientes.
 
@@ -43,8 +44,7 @@ El visitante ve puntuaciones, cobertura, métricas principales, PageSpeed/Lighth
 
 == Changelog ==
 = 1.4.0 =
-* CTA final sustituido por Formidable #5 (ES) y Formidable #2 (CA).
-* Eliminados los campos de configuración del CTA.
+* CTA final opcional y configurable mediante los atributos cta_shortcode / cta_title o el filtro gwd_cta_html.
 * Informe público simplificado: sin badges de motores, sin etiqueta “Datos del análisis” y Lighthouse móvil reducido a Performance, Accesibilidad, Best Practices y SEO.
 * Nuevo bloque público de comprobaciones: Schema.org Markup, XML Sitemap, Title Tag, Meta Description, ALT Attributes y Navegación agéntica.
 * Nuevo modelo de puntuación estable v2: elimina la doble ponderación de Lighthouse, ignora timings puntuales del servidor para la nota y usa Lighthouse móvil cuantizado.
@@ -65,7 +65,7 @@ El visitante ve puntuaciones, cobertura, métricas principales, PageSpeed/Lighth
 * Ajustes de textos y contraste del CTA.
 
 = 1.2.0 =
-* Integración opcional con Meridian Browser Engine basado en Chrome/Puppeteer.
+* Integración opcional con un Browser Engine externo basado en Chrome/Puppeteer.
 * Análisis móvil y/o escritorio con navegador real.
 * Waterfall privado, cobertura JS/CSS, Long Tasks, consola, LCP, CLS y filmstrip.
 * Autenticación HMAC-SHA256 con timestamp y nonce anti-replay entre WordPress y el motor.

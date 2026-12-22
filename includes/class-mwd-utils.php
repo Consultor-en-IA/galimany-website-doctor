@@ -11,7 +11,7 @@ final class MWD_Utils {
             'domain_cooldown_minutes' => 10,
             'google_api_key' => '',
             'crux_api_key' => '',
-            'brand_label' => 'Meridian Website Doctor',
+            'brand_label' => 'Galimany Website Doctor',
             'browser_engine_enabled' => 0,
             'browser_engine_url' => '',
             'browser_engine_secret' => '',
@@ -63,7 +63,7 @@ final class MWD_Utils {
         $defaults = [
             'timeout' => 12,
             'redirection' => 4,
-            'user-agent' => 'MeridianWebsiteDoctor/' . MWD_VERSION . ' (+https://meridianset.com/)',
+            'user-agent' => 'GalimanyWebsiteDoctor/' . MWD_VERSION . ' (+https://meridianset.com/)',
             'headers' => ['Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.7'],
             'limit_response_size' => 3500000,
             'reject_unsafe_urls' => true,
@@ -77,7 +77,7 @@ final class MWD_Utils {
         $defaults = [
             'timeout' => 7,
             'redirection' => 3,
-            'user-agent' => 'MeridianWebsiteDoctor/' . MWD_VERSION . ' (+https://meridianset.com/)',
+            'user-agent' => 'GalimanyWebsiteDoctor/' . MWD_VERSION . ' (+https://meridianset.com/)',
             'reject_unsafe_urls' => true,
         ];
         return wp_safe_remote_head($valid, wp_parse_args($args, $defaults));

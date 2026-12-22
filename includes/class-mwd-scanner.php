@@ -174,7 +174,7 @@ final class MWD_Scanner {
         if (strlen($html) > 700000) $findings[] = MWD_Utils::finding('performance','medium','HTML excesivamente pesado','El documento HTML pesa aproximadamente ' . size_format(strlen($html),1) . '.','Reducir HTML generado, componentes repetidos y marcado innecesario.','La página entrega más código HTML del recomendable.');
 
         if (!class_exists('DOMDocument')) {
-            $findings[] = MWD_Utils::finding('quality','info','Extensión DOM no disponible en el servidor Meridian','El servidor que ejecuta Website Doctor no dispone de DOMDocument.','Activar la extensión PHP DOM/XML para enriquecer el análisis nativo.','');
+            $findings[] = MWD_Utils::finding('quality','info','Extensión DOM no disponible en el servidor','El servidor que ejecuta Website Doctor no dispone de DOMDocument.','Activar la extensión PHP DOM/XML para enriquecer el análisis nativo.','');
             return compact('findings','links','resources','metrics','checks');
         }
         $doc = new DOMDocument();
@@ -467,7 +467,7 @@ final class MWD_Scanner {
         self::merge_metrics($id, ['browser'=>[$mode=>$result]]);
         if (empty($result['available'])) {
             if (empty($result['skipped']) && $mode === 'mobile') {
-                self::add_findings($id, [MWD_Utils::finding('performance','info','Motor Chrome real no disponible en este análisis', 'La capa de navegador real no respondió correctamente: '.sanitize_text_field((string)($result['error'] ?? 'sin detalle')).'.', 'Revisar la URL, secreto y disponibilidad del servicio Meridian Browser Engine.', '')]);
+                self::add_findings($id, [MWD_Utils::finding('performance','info','Motor Chrome real no disponible en este análisis', 'La capa de navegador real no respondió correctamente: '.sanitize_text_field((string)($result['error'] ?? 'sin detalle')).'.', 'Revisar la URL, secreto y disponibilidad del servicio Browser Engine externo.', '')]);
             }
             return ['ok'=>true,'available'=>false];
         }
@@ -501,7 +501,7 @@ final class MWD_Scanner {
         $lang=MWD_I18n::normalize_lang(get_post_meta($id,'_mwd_lang',true));
         $endpoint='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='.rawurlencode($url).'&strategy='.rawurlencode($strategy).'&locale='.rawurlencode($lang).'&category=performance&category=accessibility&category=best-practices&category=seo';
         if($key!=='')$endpoint.='&key='.rawurlencode($key);
-        $res=wp_safe_remote_get($endpoint,['timeout'=>28,'redirection'=>2,'user-agent'=>'MeridianWebsiteDoctor/'.MWD_VERSION,'limit_response_size'=>6000000,'reject_unsafe_urls'=>true]);
+        $res=wp_safe_remote_get($endpoint,['timeout'=>28,'redirection'=>2,'user-agent'=>'GalimanyWebsiteDoctor/'.MWD_VERSION,'limit_response_size'=>6000000,'reject_unsafe_urls'=>true]);
         if(is_wp_error($res) || wp_remote_retrieve_response_code($res)!==200){
             $msg=is_wp_error($res)?$res->get_error_message():'HTTP '.wp_remote_retrieve_response_code($res);
             self::merge_metrics($id,['psi'=>[$strategy=>['available'=>false,'error'=>$msg]]]);

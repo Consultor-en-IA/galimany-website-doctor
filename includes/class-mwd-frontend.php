@@ -3,16 +3,16 @@ if (!defined('ABSPATH')) { exit; }
 
 final class MWD_Frontend {
     public static function init() {
-        add_shortcode('meridian_website_doctor_es',[__CLASS__,'shortcode_es']);
-        add_shortcode('meridian_website_doctor_ca',[__CLASS__,'shortcode_ca']);
-        // Compatibilidad con páginas que ya usaban la v1.x.
-        add_shortcode('meridian_website_doctor',[__CLASS__,'shortcode_es']);
+        add_shortcode('galimany_website_doctor_es',[__CLASS__,'shortcode_es']);
+        add_shortcode('galimany_website_doctor_ca',[__CLASS__,'shortcode_ca']);
+        // Alias corto para páginas que omiten el sufijo de idioma.
+        add_shortcode('galimany_website_doctor',[__CLASS__,'shortcode_es']);
     }
 
-    public static function shortcode_es($atts=[]) { return self::shortcode('es'); }
-    public static function shortcode_ca($atts=[]) { return self::shortcode('ca'); }
+    public static function shortcode_es($atts=[]) { return self::shortcode('es',$atts); }
+    public static function shortcode_ca($atts=[]) { return self::shortcode('ca',$atts); }
 
-    private static function shortcode($lang='es') {
+    private static function shortcode($lang='es',$atts=[]) {
         $lang=MWD_I18n::normalize_lang($lang);
         $settings=MWD_Utils::settings();
         wp_enqueue_style('mwd-frontend');
@@ -30,12 +30,14 @@ final class MWD_Frontend {
             'nonce'=>wp_create_nonce('mwd_public_scan'),
             'i18n'=>$i18n,
         ]);
-        $form_id = $lang === 'ca' ? 2 : 5;
-        $form_title = $lang === 'ca' ? "T'ajudo a millorar la teva web?" : 'Te ayudo a mejorar tu web?';
-        $form_shortcode = '[formidable id="' . $form_id . '"]';
-        $form_html = shortcode_exists('formidable')
-            ? do_shortcode($form_shortcode)
-            : '<p class="mwd-form-missing">' . esc_html($lang === 'ca' ? 'El formulari de contacte no està disponible temporalment.' : 'El formulario de contacto no está disponible temporalmente.') . '</p>';
+        $atts = shortcode_atts(['cta_shortcode' => '', 'cta_title' => ''], (array)$atts);
+        $cta_title = trim((string)$atts['cta_title']);
+        if ($cta_title === '') {
+            $cta_title = $lang === 'ca' ? "T'ajudo a millorar la teva web?" : '¿Te ayudo a mejorar tu web?';
+        }
+        $cta_shortcode = trim((string)$atts['cta_shortcode']);
+        $cta_html = $cta_shortcode !== '' ? do_shortcode($cta_shortcode) : '';
+        $cta_html = (string)apply_filters('gwd_cta_html', $cta_html, $lang);
         ob_start(); ?>
         <section class="mwd-shell" data-mwd-root data-mwd-lang="<?php echo esc_attr($lang); ?>">
           <div class="mwd-ambient mwd-ambient-a"></div><div class="mwd-ambient mwd-ambient-b"></div>
@@ -53,10 +55,12 @@ final class MWD_Frontend {
             </div>
             <div class="mwd-error" data-mwd-error hidden></div>
             <div class="mwd-report" data-mwd-report hidden></div>
+            <?php if ($cta_html !== '') : ?>
             <section class="mwd-formidable-cta" data-mwd-contact-form hidden>
-              <h3><?php echo esc_html($form_title); ?></h3>
-              <div class="mwd-formidable-wrap"><?php echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+              <h3><?php echo esc_html($cta_title); ?></h3>
+              <div class="mwd-formidable-wrap"><?php echo $cta_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
             </section>
+            <?php endif; ?>
           </div>
         </section>
         <?php return ob_get_clean();

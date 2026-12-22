@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: Meridian Website Doctor
+ * Plugin Name: Galimany Website Doctor
  * Plugin URI: https://meridianset.com/
  * Description: Auditoría externa premium bilingüe (castellano/catalán) de rendimiento, Core Web Vitals, SEO técnico, accesibilidad, seguridad, calidad frontend y navegación agéntica. Muestra un informe comercial resumido al visitante y conserva el diagnóstico técnico completo en WordPress.
  * Version: 1.4.0
- * Author: Francesc
+ * Author: Francesc Galimany
  * Author URI: https://meridianset.com/
- * Text Domain: meridian-website-doctor
+ * Text Domain: galimany-website-doctor
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * License: GPLv2 or later
@@ -26,7 +26,7 @@ require_once MWD_DIR . 'includes/class-mwd-scanner.php';
 require_once MWD_DIR . 'includes/class-mwd-admin.php';
 require_once MWD_DIR . 'includes/class-mwd-frontend.php';
 
-final class Meridian_Website_Doctor {
+final class Galimany_Website_Doctor {
     private static $instance = null;
 
     public static function instance() {
@@ -103,7 +103,7 @@ register_activation_hook(__FILE__, function () {
         'domain_cooldown_minutes' => 10,
         'google_api_key' => '',
         'crux_api_key' => '',
-        'brand_label' => 'Meridian Website Doctor',
+        'brand_label' => 'Galimany Website Doctor',
         'browser_engine_enabled' => 0,
         'browser_engine_url' => '',
         'browser_engine_secret' => '',
@@ -119,4 +119,4 @@ register_deactivation_hook(__FILE__, function () {
     if ($ts) { wp_unschedule_event($ts, 'mwd_daily_cleanup'); }
 });
 
-Meridian_Website_Doctor::instance();
+Galimany_Website_Doctor::instance();

@@ -8,7 +8,7 @@ final class MWD_Admin {
     }
 
     public static function menu() {
-        add_menu_page('Meridian Website Doctor','Website Doctor','manage_options','mwd-reports',[__CLASS__,'reports_page'],'dashicons-heart','58.4');
+        add_menu_page('Galimany Website Doctor','Website Doctor','manage_options','mwd-reports',[__CLASS__,'reports_page'],'dashicons-heart','58.4');
         add_submenu_page('mwd-reports','Informes','Informes','manage_options','mwd-reports',[__CLASS__,'reports_page']);
         add_submenu_page('mwd-reports','Configuración','Configuración','manage_options','mwd-settings',[__CLASS__,'settings_page']);
     }
@@ -46,7 +46,7 @@ final class MWD_Admin {
         if($view){self::report_detail($view);echo '</div>';return;}
         $q=new WP_Query(['post_type'=>'mwd_report','post_status'=>'private','posts_per_page'=>50,'orderby'=>'date','order'=>'DESC']);
         $quota=MWD_Utils::quota_snapshot();
-        echo '<div class="mwd-admin-head"><div><h1>Meridian Website Doctor <small>v'.esc_html(MWD_VERSION).'</small></h1><p>Auditoría externa pública con diagnóstico técnico privado.</p></div><div class="mwd-shortcode"><span>Shortcodes</span><code>[meridian_website_doctor_es]</code><code>[meridian_website_doctor_ca]</code></div></div>';
+        echo '<div class="mwd-admin-head"><div><h1>Galimany Website Doctor <small>v'.esc_html(MWD_VERSION).'</small></h1><p>Auditoría externa pública con diagnóstico técnico privado.</p></div><div class="mwd-shortcode"><span>Shortcodes</span><code>[galimany_website_doctor_es]</code><code>[galimany_website_doctor_ca]</code></div></div>';
         echo '<div class="mwd-admin-kpis">';
         self::kpi('Análisis hoy',$quota['global_today'].' / '.$quota['global_daily_limit']);
         self::kpi('Límite por IP',$quota['hourly_limit'].'/hora · '.$quota['daily_limit'].'/día');
@@ -184,12 +184,12 @@ final class MWD_Admin {
         echo '<div class="wrap mwd-admin"><h1>Configuración — Website Doctor</h1><form method="post" action="options.php">';settings_fields('mwd_settings_group');
         echo '<div class="mwd-panel mwd-settings"><h2>Experiencia pública</h2>';
         self::field('brand_label','Marca / etiqueta',$s['brand_label']);
-        echo '<p class="description">El bloque final de contacto es fijo: Formidable #5 en castellano y Formidable #2 en catalán. Ya no se configura desde este panel.</p>';
+        echo '<p class="description">Opcionalmente puedes mostrar un formulario o CTA al final del informe pasando el atributo <code>cta_shortcode</code> al shortcode o usando el filtro <code>gwd_cta_html</code>.</p>';
         echo '<h2>Profundidad y protección antiabuso</h2>'; self::field('max_pages','Máximo de páginas internas (2–8)',$s['max_pages'],'number',2,8); self::field('rate_limit_hourly','Análisis por IP y hora',$s['rate_limit_hourly'],'number',1,60); self::field('rate_limit_daily','Análisis por IP y día',$s['rate_limit_daily'],'number',1,200); self::field('global_daily_limit','Límite global diario',$s['global_daily_limit'],'number',1,5000); self::field('domain_cooldown_minutes','Minutos antes de repetir el mismo dominio',$s['domain_cooldown_minutes'],'number',0,120);
         echo '<p class="description">Hoy se han iniciado '.esc_html($q['global_today']).' análisis de un máximo global de '.esc_html($q['global_daily_limit']).'. Los administradores no consumen estos límites.</p>';
         echo '<h2>APIs de Google</h2>';self::field('google_api_key','PageSpeed Insights API key',$s['google_api_key'],'password');self::field('crux_api_key','Chrome UX Report API key (opcional)',$s['crux_api_key'],'password');
         echo '<p class="description">Puedes dejar CrUX vacío para reutilizar la misma API key de Google, siempre que esa clave tenga habilitada también Chrome UX Report API. PageSpeed aporta Lighthouse de laboratorio; CrUX aporta experiencia real cuando Google dispone de suficientes datos.</p>';
-        echo '<hr><h2>Motor Chrome real (opcional, recomendado)</h2><p>Conecta Website Doctor con Meridian Browser Engine para obtener waterfall, consola, cobertura JS/CSS, tareas largas, elemento LCP y capturas reales.</p>';
+        echo '<hr><h2>Motor Chrome real (opcional, recomendado)</h2><p>Conecta Website Doctor con un Browser Engine externo (Chrome/Puppeteer) para obtener waterfall, consola, cobertura JS/CSS, tareas largas, elemento LCP y capturas reales.</p>';
         echo '<label class="mwd-setting mwd-check"><input type="checkbox" name="mwd_settings[browser_engine_enabled]" value="1" '.checked(!empty($s['browser_engine_enabled']),true,false).'> <span>Activar motor Chrome real</span></label>';
         self::field('browser_engine_url','URL HTTPS del motor',$s['browser_engine_url'],'url');
         self::password_field('browser_engine_secret','Secreto compartido HMAC',!empty($s['browser_engine_secret']));
